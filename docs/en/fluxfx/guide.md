@@ -64,6 +64,7 @@ Start with installation and the quick start, then explore Inspector settings, mo
 | [Custom modules](./custom-modules.md) | Creating custom settings, GPU operations, and UdonSharp handles |
 | [Data and execution model](./data-and-execution.md) | Phases, Values, Providers, reads/writes, and Parameter design |
 | [Reference](./custom-module-reference.md) | Standard IDs, dependencies, HLSL signatures, and naming rules |
+| [Shader requirements](./shader-requirements.md) | Operation/Provider declarations, per-pass resolution, and custom renderer integration |
 | [Validation and performance](./validation-and-performance.md) | Debugging, behavior checks, generated results, and performance comparisons |
 
 <span id="困ったとき"></span>

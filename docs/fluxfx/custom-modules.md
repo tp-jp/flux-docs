@@ -294,6 +294,8 @@ namespace TpLab.Flux.FX.CustomModules.Editor
 
 基底クラスは`IFluxParticleModuleDefinition`を実装しているため、継承したDefinitionもEditorが自動発見します。登録されるクラスは非abstractで、未指定の型パラメーターを持たず、公開された引数なしコンストラクターが必要です。この例の`CustomLiftDefinition`は条件を満たします。手動の登録メニューやパッケージ本体への追記は不要です。
 
+HLSLの実装に追加のShader機能が必要なら、`contribution.Operation`へ省略可能な`shaderRequirements`を渡します。要求は同じPass全体へ適用されます。[宣言例と解決規則](./shader-requirements.md)を参照してください。上のCustom Liftの実装には追加の要求は不要です。
+
 ### 処理順に注意する {#execution-order}
 
 この例の`optionalDependencies`は、[速度を更新する処理](./custom-module-reference.md#operation-pipelines)に存在する標準Writerの後へ配置する指定です。Gravity、Force、Noise、Vortex、Drag、Limit Velocityの後で加速し、これらの標準モジュールがなくても使えます。

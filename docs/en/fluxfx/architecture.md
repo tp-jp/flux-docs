@@ -51,6 +51,8 @@ An Operation is a logical processing unit. **One module or Operation does not ne
 
 Generation sessions record asset ownership and dependencies. See [Generated asset management](./generated-assets.md) for cleaning up unused output and the extension APIs. Generation, HLSL freezing, and ending sessions are separate from unused asset cleanup.
 
+[Shader requirements](./shader-requirements.md) declared by Operations/Providers are resolved per Pass during generation. Processing within a Pass shares compilation settings; custom renderers embedding RenderSource must also apply the resolved settings.
+
 ## Runtime responsibilities {#runtime}
 
 | Component | Role |

@@ -1,5 +1,30 @@
 # Release notes {#release-notes}
 
+## Local implementation change: Shader requirements and per-pass compilation settings {#shader-requirements}
+
+A published version containing this feature has not been confirmed. The following changes are based on the implementation and verification record dated November 29, 2026.
+
+- Added optional `shaderRequirements` to Operations, Providers, and `FluxParticleModuleContribution.Operation`.
+- Resolve the highest declared minimum target and the union of require tokens used in each Pass, applying them to Simulation, Render/Trail Capture, and Availability. Configurations without requirements retain baseline target 3.5.
+- Expose resolved settings through per-pass `CompileSettings`, `RenderCompileSettings`, and `AvailabilityCompileSettings`. Custom renderers embed `PragmaSource` in the same compilation unit.
+- Include resolved pragmas and declaration sources in Shader source identity, making storage, reuse, and diagnostics reflect requirement changes.
+
+See [Shader requirements](./shader-requirements.md) for usage and limitations. This change does not make target 5.0 mandatory for every module.
+
+### Verification scope {#shader-requirements-verification}
+
+These are implementation-time results, not results from rerunning Unity tests for this documentation update.
+
+| Area | Result |
+| --- | --- |
+| C# compilation and related EditMode tests | Compilation passed; 95 tests passed (18 added + 77 existing). Not a full regression run |
+| Standard configuration without requirements | All eight files were byte-identical before/after: Step0/1, Clear0/1, Render.hlsl, Render.shader, Trail.shader, and Availability.shader |
+| Custom Lift Preview with requirements | A validation Prefab copy ran 120 steps with 16 living particles. Four runs at 3.5/3.5/5.0/5.0 had maximum GPU value difference 0 across all State Pages. This was not an image comparison |
+| Generated Runtime configuration | Verified target 5.0 and declaration sources in saved Shaders. Play Mode started successfully; Simulation Shader source hashes generated during Play matched Edit Mode, with Console Error 0 |
+| Not verified | Continuous Udon Runtime behavior or image comparison for Custom Lift with added requirements, the full SDK Build & Test flow, VRChat, other Graphics APIs/GPUs, or output after migration in consuming projects. A full UdonSharp recompile was not performed separately |
+
+The record is `Temp/ShaderRequirements/verification.txt`. The valid GPU comparison is in `integration-fixed.json`, using the same connection steps as the standard BuildPipeline. Files under Temp may be lost. Matching results under these limited conditions do not guarantee output or floating-point evaluation order for arbitrary HLSL when changing targets.
+
 ## 0.7.0: Add System Follow and Preview Follow Controls {#v0-7-0}
 
 The [GitHub Release and distribution files](https://github.com/tp-jp/FluxFX/releases/tag/0.7.0) were confirmed public on November 23, 2026.

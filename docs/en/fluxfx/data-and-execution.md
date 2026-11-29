@@ -77,6 +77,8 @@ Derived HLSL has a different calling convention from Operation HLSL. An Operatio
 
 An Operation's `reads` specify inputs, `writes` outputs, and `parameters` the settings it uses. Declare the necessary values so that the fields used in HLSL are generated in the Context.
 
+Declare GPU feature requirements separately from reads/writes and execution order through an Operation/Provider's `shaderRequirements`. See [which declarations are included in each Pass](./shader-requirements.md#scope).
+
 <div class="development-figure">
   <a class="diagram-light" href="../../diagrams/fluxfx-operation-data-en-light.svg" target="_blank" rel="noopener" title="Open full-size diagram"><img src="/diagrams/fluxfx-operation-data-en-light.svg" alt="Read Values, Provider-supplied Values, and Parameters feed the Context. Operation HLSL calculates results and writes declared output Values." width="480" height="670" /></a>
   <a class="diagram-dark" href="../../diagrams/fluxfx-operation-data-en-dark.svg" target="_blank" rel="noopener" title="Open full-size diagram"><img src="/diagrams/fluxfx-operation-data-en-dark.svg" alt="Read Values, Provider-supplied Values, and Parameters feed the Context. Operation HLSL calculates results and writes declared output Values." width="480" height="670" /></a>

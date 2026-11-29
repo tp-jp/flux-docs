@@ -6,6 +6,8 @@ Use this page to look up standard Value and Operation IDs, dependencies, and HLS
 
 ## HLSL conventions {#hlsl-conventions}
 
+If HLSL needs additional GPU features, declare them through the Operation/Provider's `shaderRequirements`, including requirements from included files. See [Shader requirements and per-pass compilation settings](./shader-requirements.md).
+
 ### Registering files and functions {#hlsl-registration}
 
 Set an Operation's `hlslPath` to a Unity-project-accessible HLSL path and `entryPoint` to its function name. Update the registration when moving the file. The generator emits Context types before including HLSL, so do not redefine the Context yourself.

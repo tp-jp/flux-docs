@@ -64,6 +64,7 @@
 | [カスタムモジュール](./custom-modules.md) | 独自の設定・GPU処理・UdonSharp用ハンドルの作成 |
 | [データと実行モデル](./data-and-execution.md) | Phase、Value、Provider、読み書き、Parameterの設計 |
 | [リファレンス](./custom-module-reference.md) | 標準ID、依存関係、HLSLの関数形式と命名規則 |
+| [Shader機能要求](./shader-requirements.md) | Operation／Providerの要求宣言、Pass単位の解決、独自Rendererへの適用 |
 | [検証と性能](./validation-and-performance.md) | デバッグ手順、動作確認、生成結果と性能の比較 |
 
 <span id="help"></span>

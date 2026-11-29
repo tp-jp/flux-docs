@@ -294,6 +294,8 @@ Register the `step.time` Uniform Provider only if it is not already present. Whe
 
 The base class implements `IFluxParticleModuleDefinition`, so the Editor automatically discovers derived Definitions too. A registered class must be nonabstract, have no unbound type parameters, and have a public parameterless constructor. This example's `CustomLiftDefinition` meets those requirements. No manual registration menu or package edits are needed.
 
+For HLSL that needs additional Shader features, pass the optional `shaderRequirements` to `contribution.Operation`. Requirements apply to the entire containing Pass. See [declarations and resolution rules](./shader-requirements.md). The Custom Lift implementation above needs no additional requirements.
+
 ### Pay attention to execution order {#execution-order}
 
 This example's `optionalDependencies` places it after the standard writers present in the [velocity pipeline](./custom-module-reference.md#operation-pipelines). It accelerates after Gravity, Force, Noise, Vortex, Drag, and Limit Velocity, and also works without those standard modules.

@@ -6,6 +6,8 @@
 
 ## HLSLの実装規約 {#hlsl-conventions}
 
+HLSLで追加のGPU機能が必要な場合は、Operation／Providerの`shaderRequirements`へ宣言します。include内の要求も含め、[Shader機能要求とPass単位のコンパイル設定](./shader-requirements.md)に従ってください。
+
 ### ファイルと関数の登録 {#hlsl-registration}
 
 Operationの`hlslPath`にUnityプロジェクトから参照できるHLSLのパス、`entryPoint`に関数名を指定します。ファイルを移したら登録パスも更新します。生成側はContextの型定義を出力してからHLSLをincludeするため、Contextを自分で再定義しません。

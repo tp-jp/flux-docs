@@ -17,6 +17,10 @@ The default root is `Assets/FluxFX/Generated`. Only files registered by the gene
 
 Automatic cleanup targets only the default root. For a custom root, specify it in **Generation Root** during manual cleanup. Files merely placed in the folder, and original C# or HLSL files written by custom module authors, are not cleanup targets unless registered as generated assets.
 
+### Shader compilation settings and identity {#shader-identity}
+
+ShaderStore includes pragmas and declaration comments emitted in the generated source in Shader identity. See [Shader requirements: cache identity and diagnostics](./shader-requirements.md#cache-and-diagnostics) for reuse behavior when requirements change. HLSL dependencies are still frozen and ownership recorded; unused output follows the normal cleanup protection rules.
+
 ## Analyze and clean up manually {#manual-cleanup}
 
 1. After Play, builds, and generation finish, open **Tools → FluxFX → Clean Unused Generated Assets**. Opening the window alone does not start a scan.

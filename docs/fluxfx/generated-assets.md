@@ -17,6 +17,10 @@ FluxFXは、生成したShader・固定HLSL・Materialなどの所有情報と�
 
 自動整理は既定の生成先だけを対象にします。独自の生成先は、手動整理の「生成先ルート」に指定してください。単にフォルダー内に置いたファイルや、カスタムモジュール作者が用意した元のC#・HLSLは、生成物として登録されていなければ整理対象になりません。
 
+### Shaderのコンパイル設定と識別 {#shader-identity}
+
+ShaderStoreは、生成本文に出力されたpragmaと宣言元コメントも含めてShaderを識別します。要求を変更した場合の再利用条件は[Shader機能要求のキャッシュと診断](./shader-requirements.md#cache-and-diagnostics)を参照してください。依存HLSLの固定と所有情報の記録は引き続き行い、未使用になった出力は通常の保護条件に従って整理します。
+
 ## 手動で分析・整理する {#manual-cleanup}
 
 1. Play・ビルド・生成処理が終わってから、**Tools → FluxFX → Clean Unused Generated Assets** を開きます。画面を開くだけでは走査しません。

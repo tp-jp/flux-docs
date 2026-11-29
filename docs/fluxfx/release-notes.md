@@ -1,5 +1,30 @@
 # リリースノート {#release-notes}
 
+## ローカル実装の変更：Shader機能要求とPass単位のコンパイル設定 {#shader-requirements}
+
+この機能に対応する公開版は未確認です。以下は2026年11月29日の実装・検証記録に基づく変更内容です。
+
+- Operation／Providerと`FluxParticleModuleContribution.Operation`に、省略可能な`shaderRequirements`を追加しました。
+- 同じPassで使う最低target要求の最大値とrequireの和集合を解決し、Simulation・Render／Trail Capture・Availabilityへ適用します。要求のない構成は基準target 3.5を維持します。
+- 各Passの`CompileSettings`、`RenderCompileSettings`、`AvailabilityCompileSettings`から解決結果を参照できます。独自Rendererには`PragmaSource`を同じコンパイル単位へ組み込みます。
+- 解決済みpragmaと宣言元をShader本文の識別に含め、要求の変更に応じた保存・再利用と診断を行います。
+
+使い方と制約は[Shader機能要求](./shader-requirements.md)を参照してください。target 5.0を全モジュールへ必須化する変更ではありません。
+
+### 検証範囲 {#shader-requirements-verification}
+
+以下は実装時の結果であり、このドキュメント更新でUnityテストを再実行した結果ではありません。
+
+| 対象 | 確認結果 |
+| --- | --- |
+| C#コンパイル・関連EditModeテスト | コンパイル成功、95件PASS（追加18件＋既存77件）。全回帰ではない |
+| 要求なし標準構成 | Step0/1、Clear0/1、Render.hlsl、Render.shader、Trail.shader、Availability.shaderの8ファイルが変更前後でバイト一致 |
+| 要求付きCustom LiftのPreview | 検証用Prefab複製で120ステップ・16粒子生存。3.5／3.5／5.0／5.0の4回を比較し、全State PageのGPU値の最大差0。画像比較ではない |
+| Runtime用生成結果 | 保存Shaderにtarget 5.0と宣言元を確認。Play開始成功、Play中に生成したSimulation Shader本文hashがEdit時と一致、Console Error 0 |
+| 未検証 | 追加要求付きCustom LiftのUdon Runtime連続動作・画像比較、SDK Build & Test全体、VRChat実機、他Graphics API・各GPU・導入先移行後の出力。UdonSharp全再コンパイルも個別には実施していない |
+
+記録は`Temp/ShaderRequirements/verification.txt`です。GPU比較の有効な結果は、標準BuildPipelineと同じ接続処理で比較した`integration-fixed.json`に記録されています。Temp内のため消失する可能性があります。限定条件での一致は、任意のHLSLでtargetを変えたときの出力や浮動小数点演算順序を保証しません。
+
 ## 0.7.0：System FollowとPreview追従操作を追加 {#v0-7-0}
 
 2026年11月23日に[GitHub Releaseと配布ファイル](https://github.com/tp-jp/FluxFX/releases/tag/0.7.0)の公開を確認しました。

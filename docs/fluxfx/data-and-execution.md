@@ -77,6 +77,8 @@ DerivedのHLSLはOperationと呼び出し形式が異なります。Operationは
 
 Operationの`reads`は入力、`writes`は出力、`parameters`は使用する設定値を指定します。HLSLで使用するフィールドがContextへ生成されるよう、必要な値を宣言します。
 
+GPU機能の要求は読み書きや実行順とは別に、Operation／Providerの`shaderRequirements`へ宣言します。どのPassへ適用されるかは[Shader機能要求の集約範囲](./shader-requirements.md#scope)を参照してください。
+
 <div class="development-figure">
   <a class="diagram-light" href="../diagrams/fluxfx-operation-data-ja-light.svg" target="_blank" rel="noopener" title="図を別タブで拡大表示"><img src="/diagrams/fluxfx-operation-data-ja-light.svg" alt="状態などのValue、Providerが供給するValue、ParameterがContextに入力されます。OperationのHLSLが計算し、宣言したValueへ結果を書きます。" width="480" height="670" /></a>
   <a class="diagram-dark" href="../diagrams/fluxfx-operation-data-ja-dark.svg" target="_blank" rel="noopener" title="図を別タブで拡大表示"><img src="/diagrams/fluxfx-operation-data-ja-dark.svg" alt="状態などのValue、Providerが供給するValue、ParameterがContextに入力されます。OperationのHLSLが計算し、宣言したValueへ結果を書きます。" width="480" height="670" /></a>

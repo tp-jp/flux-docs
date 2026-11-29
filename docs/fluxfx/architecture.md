@@ -51,6 +51,8 @@ Operationは論理的な処理単位です。**1モジュールや1Operationが�
 
 生成したAssetの所有情報と依存関係は生成セッションで記録します。未使用になった出力の整理方法と拡張APIは[生成物の管理](./generated-assets.md)を参照してください。生成・HLSL固定・セッション終了と、未使用生成物の整理は別の処理です。
 
+Operation／Providerに宣言された[Shader機能要求](./shader-requirements.md)は、生成時にPass単位で解決されます。同じPass内の処理は共通のコンパイル設定を使い、独自RendererがRenderSourceを組み込む場合も解決済みの設定を適用します。
+
 ## 実行時の役割分担 {#runtime}
 
 | 要素 | 役割 |

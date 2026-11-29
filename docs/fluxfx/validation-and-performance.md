@@ -73,6 +73,16 @@ Editorコードから`FluxParticleBuildPipeline.Build(authoring)`を呼ぶと、
 
 実行用構成の生成時には`Program Backend assigned: ... (N Passes)`というログも出ます。これは生成された計算用Pass数であり、描画・Trails・補助処理を含む全GPU負荷の指標ではありません。Pass数が同じでも、HLSLの計算量やTexture参照が増えれば負荷は変わります。
 
+## Shader機能要求を変更したとき {#shader-requirements}
+
+[Shader機能要求](./shader-requirements.md)はPass全体のコンパイル設定に影響します。変更したModuleだけでなく、同じPassに含まれる他の処理も確認します。
+
+1. `result.Shaders.Passes`の各要素の`CompileSettings`に加え、`result.Shaders.RenderCompileSettings`と`result.Shaders.AvailabilityCompileSettings`を確認します。`Target`・`Features`・`PragmaSource`と生成本文を比較し、要求が必要なPassへ届いているか調べます。targetが変わらずrequireだけ増える場合もあるため、`Target`だけでは判断しません。
+2. 解決エラーはPass名と宣言元のModule／Operation／Provider ID・HLSLパスから調べます。ShaderStoreのコンパイル失敗通知にある宣言元コメントも確認します。
+3. 同じ初期状態・入力・ステップ数で変更前後を比較します。GPU Stateの数値、描画画像、CPU／GPU負荷は別々に確認し、対象Graphics APIとGPUを記録します。初期OFFのModuleもコードが組み込まれる場合は要求が有効です。
+
+targetを上げても演算順序・数値精度・見た目の一致は保証されません。Shaderソースが同一、GPU値が同一、画像が同一という結果を混同しないでください。独自Rendererでは[PragmaSourceの組み込み](./shader-requirements.md#custom-renderer)も確認します。
+
 ## 性能上の注意 {#performance}
 
 計算用Pass数だけで全体の負荷を判断せず、生成結果の確認と対象環境での実測を組み合わせます。

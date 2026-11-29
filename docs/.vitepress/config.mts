@@ -72,6 +72,7 @@ const jaTheme: DefaultTheme.Config = {
           { text: 'カスタムモジュール', link: '/fluxfx/custom-modules' },
           { text: 'データと実行モデル', link: '/fluxfx/data-and-execution' },
           { text: 'リファレンス', link: '/fluxfx/custom-module-reference' },
+          { text: 'Shader機能要求', link: '/fluxfx/shader-requirements' },
           { text: '検証と性能', link: '/fluxfx/validation-and-performance' }
         ] },
         { text: '困ったとき', items: [
@@ -139,6 +140,7 @@ const labels: Record<string, string> = {
   "全体構成": "Architecture",
   "データと実行モデル": "Data and execution model",
   "リファレンス": "Reference",
+  "Shader機能要求": "Shader requirements",
   "検証と性能": "Validation and performance",
   "力と速度": "Forces and velocity",
   "動きの変化": "Motion effects",

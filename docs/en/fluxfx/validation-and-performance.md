@@ -73,6 +73,16 @@ Calling `FluxParticleBuildPipeline.Build(authoring)` from Editor code returns a 
 
 Runtime configuration generation also logs `Program Backend assigned: ... (N Passes)`. This is the generated computation pass count, not total GPU cost including rendering, Trails, and auxiliary processing. Cost can increase with HLSL work or texture reads even when pass count stays unchanged.
 
+## After changing Shader requirements {#shader-requirements}
+
+[Shader requirements](./shader-requirements.md) affect compilation settings for an entire Pass. Check other processing in that Pass as well as the changed Module.
+
+1. Inspect `CompileSettings` on each element of `result.Shaders.Passes`, plus `result.Shaders.RenderCompileSettings` and `result.Shaders.AvailabilityCompileSettings`. Compare `Target`, `Features`, `PragmaSource`, and generated source to check that requirements reach the appropriate Passes. Do not rely on `Target` alone: require tokens can increase without changing it.
+2. Investigate resolution errors using the Pass name and declaring Module/Operation/Provider IDs and HLSL path. Also inspect declaration comments in ShaderStore compilation failure messages.
+3. Compare before and after with the same initial state, inputs, and step count. Check GPU State values, rendered images, and CPU/GPU cost separately, recording the target Graphics API and GPU. Requirements remain active for initially disabled Modules when their code is included.
+
+Raising the target does not guarantee evaluation order, numerical precision, or identical appearance. Distinguish identical Shader source, identical GPU values, and identical images. For custom renderers, also check [PragmaSource integration](./shader-requirements.md#custom-renderer).
+
 ## Performance considerations {#performance}
 
 Combine generated-output inspection with measurements on the target; computation pass count alone does not describe total cost.
